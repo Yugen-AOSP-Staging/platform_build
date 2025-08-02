@@ -615,7 +615,7 @@ PRODUCT_PACKAGES_DEBUG := \
 
 # LINT.ThenChange(/target/product/generic/Android.bp)
 
-ifeq ($(LINEAGE_BUILD),)
+ifeq ($(or $(LINEAGE_BUILD),$(CUSTOM_BUILD)),)
 PRODUCT_PACKAGES_DEBUG += \
     su
 endif
