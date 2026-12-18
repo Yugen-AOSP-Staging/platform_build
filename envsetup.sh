@@ -333,6 +333,42 @@ function printconfig()
         return
     fi
     _get_build_var_cached report_config
+
+    local build_type=$(_get_build_var_cached CUSTOM_BUILD_TYPE)
+    local maintainer=$(_get_build_var_cached YUGEN_MAINTAINER)
+    local package_type=$(_get_build_var_cached CUSTOM_PACKAGE_TYPE)
+    local version=$(_get_build_var_cached CUSTOM_VERSION)
+    local build_date=$(date -u '+%Y-%m-%d %H:%M UTC')
+    [ -n "$build_type" ] || build_type=Unknown
+    [ -n "$maintainer" ] || maintainer=Unknown
+    [ -n "$package_type" ] || package_type=Unknown
+    [ -n "$version" ] || version=Unknown
+
+    echo
+    echo "============================================"
+    # =========================================================================
+    # YUGEN ASCII ART (lunch)
+    # =========================================================================
+    cat <<'EOF'
+__   __                       ____            _           _   
+\ \ / /   _  __ _  ___ _ __  |  _ \ _ __ ___ (_) ___  ___| |_ 
+ \ V / | | |/ _` |/ _ \ '_ \ | |_) | '__/ _ \| |/ _ \/ __| __|
+  | || |_| | (_| |  __/ | | ||  __/| | | (_) | |  __/ (__| |_ 
+  |_| \__,_|\__, |\___|_| |_||_|   |_|  \___// |\___|\___|\__|
+            |___/                          |__/               
+
+EOF
+    # =========================================================================
+    # END YUGEN ASCII ART
+    # =========================================================================
+    echo "Project Yugen - Clean, Calm, Considered."
+    echo "============================================"
+    echo "YugenProject build type: $build_type"
+    echo "YugenProject maintainer: $maintainer"
+    echo "YugenProject package type: $package_type"
+    echo "YugenProject build date: $build_date"
+    echo "YugenProject version: $version"
+    echo "============================================"
 }
 
 function set_stuff_for_environment()
